@@ -385,4 +385,12 @@ $(function () {
 		$('audio')[0].pause();
 		$("#play").addClass("play");
 	});
+
+    if ('serviceWorker' in navigator) {
+  		navigator.serviceWorker
+    		.register('service-worker.js')
+    		.then(function() {
+      		//console.log('Service Worker Registered');
+    	});
+	}
 });
