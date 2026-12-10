@@ -1,4 +1,4 @@
-var cacheName = 'onePod-v0.1.01';
+var cacheName = 'onePod-v0.1.02';
 var cacheNameFirst = 'onePod-';
 
 var filesToCache = [

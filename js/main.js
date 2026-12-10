@@ -29,16 +29,16 @@ $(function () {
 		$("#audio")[0].title = title;
         $("#titulo").remove();
         $("#audioDiv").prepend("<span id='titulo'>" + title + "</span>");
-        localStorage.setItem("_scorizer_mp3", cadena);
-    	$("#playLast")[0].dataset.mp3 = localStorage.getItem("_scorizer_mp3");
-        localStorage.setItem("_scorizer_title", title);
+        localStorage.setItem("_onePod_mp3", cadena);
+    	$("#playLast")[0].dataset.mp3 = localStorage.getItem("_onePod_mp3");
+        localStorage.setItem("_onePod_title", title);
     	$("#lastPodcast").html(title);
-    	localStorage.setItem("_scorizer_time", min);
-    	localStorage.setItem("_scorizer_number", number);
+    	localStorage.setItem("_onePod_time", min);
+    	localStorage.setItem("_onePod_number", number);
     	$("#playLast")[0].dataset.number = number;
-    	localStorage.setItem("_scorizer_page", page);
+    	localStorage.setItem("_onePod_page", page);
     	$("#playLast")[0].dataset.page = page;
-    	localStorage.setItem("_scorizer_podcast", name);
+    	localStorage.setItem("_onePod_podcast", name);
     	$("#playLast")[0].dataset.podcast = name;
     	$("#lastTime").html(parseInt(parseInt($("#audio")[0].currentTime)/60));
     	window.scrollTo(0, 0);
@@ -47,10 +47,10 @@ $(function () {
 
     function buscar(url, page, nombrePodcast) {
 
-		var hideListen = localStorage.getItem("_scorizer_hideListen");
-    	var numberListen = localStorage.getItem("_scorizer_number");
-    	var pageListen = localStorage.getItem("_scorizer_page");
-    	var podcastListen = localStorage.getItem("_scorizer_podcast");
+		var hideListen = localStorage.getItem("_onePod_hideListen");
+    	var numberListen = localStorage.getItem("_onePod_number");
+    	var pageListen = localStorage.getItem("_onePod_page");
+    	var podcastListen = localStorage.getItem("_onePod_podcast");
 
     	var urlFeed = encodeURI(url);
     	if (page > 1) {
@@ -155,9 +155,9 @@ $(function () {
 
 	function myTimer() {
 		if ($("#audio")[0].duration > 0) {
-			localStorage.setItem("_scorizer_time", parseInt($("#audio")[0].currentTime));
-    		$("#lastTime").html(parseInt(localStorage.getItem("_scorizer_time")/60));
-    		$("#playLast")[0].dataset.min = localStorage.getItem("_scorizer_time");
+			localStorage.setItem("_onePod_time", parseInt($("#audio")[0].currentTime));
+    		$("#lastTime").html(parseInt(localStorage.getItem("_onePod_time")/60));
+    		$("#playLast")[0].dataset.min = localStorage.getItem("_onePod_time");
 		}
   	}
 
@@ -207,13 +207,13 @@ $(function () {
 
   	
   	var nombrePodcast = "Fallo de sistema";
-	var nombrePodcastStorage = localStorage.getItem("_scorizer_name");
+	var nombrePodcastStorage = localStorage.getItem("_onePod_name");
 	if (nombrePodcastStorage != null && nombrePodcastStorage != "") {
 		nombrePodcast = nombrePodcastStorage;		
 	}
 
     var feed = "https://api.rtve.es/api/programas/46690/audios.rss";
-	var feedStorage = localStorage.getItem("_scorizer_feed");
+	var feedStorage = localStorage.getItem("_onePod_feed");
 	if (feedStorage != null && feedStorage != "") {
 		feed = feedStorage;		
 	}
@@ -242,10 +242,10 @@ $(function () {
 		        .then(function(ok) {
 		            if (ok) {
 	            	  	nombrePodcast = nombreTemp;
-        				localStorage.setItem("_scorizer_name", nombrePodcast);
+        				localStorage.setItem("_onePod_name", nombrePodcast);
 
 	            	  	feed = feedTemp;
-        				localStorage.setItem("_scorizer_feed", feed);
+        				localStorage.setItem("_onePod_feed", feed);
 
 	            	    $("#nombreInput").val(nombrePodcast);
     					$("#feedInput").val(feed);
@@ -258,14 +258,14 @@ $(function () {
     	}
     });
 
-    $("#playLast")[0].dataset.mp3 = localStorage.getItem("_scorizer_mp3");
-    $("#lastPodcast").html(localStorage.getItem("_scorizer_title"));
-    $("#playLast")[0].dataset.podcast = localStorage.getItem("_scorizer_title");
-	$("#lastTime").html(parseInt(localStorage.getItem("_scorizer_time")/60));
-	$("#playLast")[0].dataset.min = localStorage.getItem("_scorizer_time");
-	$("#playLast")[0].dataset.name = localStorage.getItem("_scorizer_podcast");
-	$("#playLast")[0].dataset.number = localStorage.getItem("_scorizer_number");
-	$("#playLast")[0].dataset.page = localStorage.getItem("_scorizer_page");
+    $("#playLast")[0].dataset.mp3 = localStorage.getItem("_onePod_mp3");
+    $("#lastPodcast").html(localStorage.getItem("_onePod_title"));
+    $("#playLast")[0].dataset.podcast = localStorage.getItem("_onePod_title");
+	$("#lastTime").html(parseInt(localStorage.getItem("_onePod_time")/60));
+	$("#playLast")[0].dataset.min = localStorage.getItem("_onePod_time");
+	$("#playLast")[0].dataset.name = localStorage.getItem("_onePod_podcast");
+	$("#playLast")[0].dataset.number = localStorage.getItem("_onePod_number");
+	$("#playLast")[0].dataset.page = localStorage.getItem("_onePod_page");
 
     $('#configToggle').on('click', function() {
         $('#config').toggleClass('show');
@@ -274,11 +274,11 @@ $(function () {
 
 	$("#darkMode").on("change", function () {
 		$("body").toggleClass("dark");
-        localStorage.setItem("_scorizer_dark", $('#darkMode').is(':checked'));
+        localStorage.setItem("_onePod_dark", $('#darkMode').is(':checked'));
 	});	
 
 	$("#hideListen").on("change", function () {
-        localStorage.setItem("_scorizer_hideListen", $('#hideListen').is(':checked'));
+        localStorage.setItem("_onePod_hideListen", $('#hideListen').is(':checked'));
 	});	
 	
 	$("#playerAudio").on("change", function () {
@@ -348,21 +348,49 @@ $(function () {
 	audioPlayer.addEventListener('loadedmetadata', () => {
 	    timeDisplay.textContent = `${formatTime(audioPlayer.duration)}`;
 	});
-	
+
 	actualizarAvisoConexion();	
 
 	window.addEventListener('online', actualizarAvisoConexion);
 	window.addEventListener('offline', actualizarAvisoConexion);
 
     setInterval(myTimer, 30000);
+	
+	function reproducirSiguientePorNumeroYPagina(numberActual, pageActual) {
+	    const num = Number(numberActual);
+	    const pag = Number(pageActual);
+	    if (Number.isNaN(num) || Number.isNaN(pag)) return false;
 
-	var darkMode = localStorage.getItem("_scorizer_dark");
+	    const buttons = $("#listadoEpisodios button.pista").toArray();
+	    const currentIndex = buttons.findIndex(
+	        btn => Number(btn.dataset.number) === num && Number(btn.dataset.page) === pag
+	    );
+
+	    if (currentIndex === -1 || currentIndex + 1 >= buttons.length) {
+	        return false; // No existe episodio siguiente en la lista cargada
+	    }
+
+	    const nextBtn = buttons[currentIndex + 1];
+	    const d = nextBtn.dataset;
+
+	    play(d.mp3, d.podcast, 0, d.number, d.page, d.name);
+	    return true;
+	}
+
+    $('audio')[0].addEventListener("ended", function () {
+    	const currentNumber = localStorage.getItem("_onePod_number") ?? $("#playLast")[0]?.dataset.number;
+    	const currentPage = localStorage.getItem("_onePod_page") ?? $("#playLast")[0]?.dataset.page;
+
+    	reproducirSiguientePorNumeroYPagina(currentNumber, currentPage);
+	});
+
+	var darkMode = localStorage.getItem("_onePod_dark");
 	if (darkMode != null && darkMode == "true") {
 		$('#darkMode').prop('checked', true);		
 		$("body").toggleClass("dark");
 	}
 	
-	var hideListen = localStorage.getItem("_scorizer_hideListen");
+	var hideListen = localStorage.getItem("_onePod_hideListen");
 	if (hideListen != null && hideListen == "true") {
 		$('#hideListen').prop('checked', true);
 	}
