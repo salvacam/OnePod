@@ -284,7 +284,7 @@ $(function () {
 	$("#playerAudio").on("change", function () {
 		$("audio").toggleClass("hide");
 		$("#newPlayerAudio").toggleClass("hide");
-        localStorage.setItem("_playpod_playerAudio", $('#playerAudio').is(':checked'));
+        localStorage.setItem("_onePod_playerAudio", $('#playerAudio').is(':checked'));
 	});
 
 	$("#playLast").on("click", function (x) {
@@ -395,7 +395,7 @@ $(function () {
 		$('#hideListen').prop('checked', true);
 	}
 
-	var playerAudio = localStorage.getItem("_playpod_playerAudio");
+	var playerAudio = localStorage.getItem("_onePod_playerAudio");
 	if (playerAudio != null && playerAudio == "true") {		
 		$('#playerAudio').prop('checked', true);
 		$("audio").toggleClass("hide");
@@ -428,12 +428,12 @@ $(function () {
 	  return Number.isFinite(value) && value > 0 ? value : 800;
 	}
 
-	var savedThreshold = localStorage.getItem("playpod_shake_threshold");
+	var savedThreshold = localStorage.getItem("_onePod_shake_threshold");
 	if (savedThreshold !== null) {
   		$("#shakeInput").val(savedThreshold);
 	}
 
-	var savedCooldown = localStorage.getItem("playpod_cooldown_ms");
+	var savedCooldown = localStorage.getItem("_onePod_cooldown_ms");
 	if (savedCooldown !== null) {
   		$("#cooldownInput").val(savedCooldown);
 	}
@@ -441,14 +441,14 @@ $(function () {
 	$("#shakeInput").on("input change", function () {
 	  const value = parseFloat($(this).val());
 	  if (Number.isFinite(value) && value > 0) {
-	    localStorage.setItem("playpod_shake_threshold", String(value));
+	    localStorage.setItem("_onePod_shake_threshold", String(value));
 	  }
 	});
 
 	$("#cooldownInput").on("input change", function () {
 	  var value = parseFloat($(this).val());
 	  if (Number.isFinite(value) && value > 0) {
-	    localStorage.setItem("playpod_cooldown_ms", String(value));
+	    localStorage.setItem("_onePod_cooldown_ms", String(value));
 	  }
 	});
 
