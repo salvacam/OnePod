@@ -414,6 +414,61 @@ $(function () {
 		$("#play").addClass("play");
 	});
 
+	var lastShakeTime = 0;
+
+	function getShakeThreshold() {
+	  var raw = $("#shakeInput").val();
+	  var value = parseFloat(raw);
+	  return Number.isFinite(value) && value > 0 ? value : 14;
+	}
+
+	function getCooldownMs() {
+	  var raw = $("#cooldownInput").val();
+	  var value = parseFloat(raw);
+	  return Number.isFinite(value) && value > 0 ? value : 800;
+	}
+
+	var savedThreshold = localStorage.getItem("playpod_shake_threshold");
+	if (savedThreshold !== null) {
+  		$("#shakeInput").val(savedThreshold);
+	}
+
+	var savedCooldown = localStorage.getItem("playpod_cooldown_ms");
+	if (savedCooldown !== null) {
+  		$("#cooldownInput").val(savedCooldown);
+	}
+
+	$("#shakeInput").on("input change", function () {
+	  const value = parseFloat($(this).val());
+	  if (Number.isFinite(value) && value > 0) {
+	    localStorage.setItem("playpod_shake_threshold", String(value));
+	  }
+	});
+
+	$("#cooldownInput").on("input change", function () {
+	  var value = parseFloat($(this).val());
+	  if (Number.isFinite(value) && value > 0) {
+	    localStorage.setItem("playpod_cooldown_ms", String(value));
+	  }
+	});
+
+	window.addEventListener("devicemotion", (event) => {
+	  var acc = event.accelerationIncludingGravity;
+	  if (!acc || acc.x === null) return;
+
+	  // Magnitud total menos gravedad aproximada
+	  var magnitude = Math.sqrt(acc.x ** 2 + acc.y ** 2 + acc.z ** 2);
+	  var delta = Math.abs(magnitude - 9.81);
+	  var threshold = getShakeThreshold();
+	  var COOLDOWN_MS = getCooldownMs();
+
+	  const now = Date.now();
+	  if (delta > threshold && now - lastShakeTime > COOLDOWN_MS) {
+	    lastShakeTime = now;
+	    $("#play").trigger("click");
+	  }
+	});
+	
     if ('serviceWorker' in navigator) {
   		navigator.serviceWorker
     		.register('service-worker.js')
